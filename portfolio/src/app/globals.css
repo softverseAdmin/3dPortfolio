@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Story mode specific styles */
+.story-mode {
+  overflow-y: auto;
+  height: auto;
+}
+
+.story-mode html,
+.story-mode body {
+  overflow: visible;
+}
+
+/* Custom scrollbar for story mode */
+.story-mode::-webkit-scrollbar {
+  width: 8px;
+}
+
+.story-mode::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.story-mode::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+.story-mode::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Simple smooth transitions */
+* {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Basic page transition styles */
+.page-transition {
+  transition: all 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
